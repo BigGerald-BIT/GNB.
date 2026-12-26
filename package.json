@@ -1,0 +1,12 @@
+{
+  "name": "orbit-ai-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight, ChatGPT-style AI chat app.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.18"
+  }
+}
