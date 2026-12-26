@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111318">
+    <title>Orbit — AI chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <a class="brand" href="/" aria-label="Orbit home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="3.2" fill="currentColor"/><ellipse cx="16" cy="16" rx="12" ry="5.3" stroke="currentColor" stroke-width="1.7" transform="rotate(-35 16 16)"/><circle cx="25.2" cy="8.8" r="2" fill="currentColor"/></svg>
+            </span>
+            <span>orbit</span>
+          </a>
+          <button class="icon-button sidebar-close" id="closeSidebar" aria-label="Close sidebar" title="Close sidebar">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <button class="new-chat-button" id="newChat">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>New chat</span>
+          <kbd>⌘ K</kbd>
+        </button>
+        <div class="history-heading">YOUR CHATS</div>
+        <div class="history-list" id="historyList"></div>
+        <div class="sidebar-bottom">
+          <div class="model-badge">
+            <span class="status-dot" id="statusDot"></span>
+            <div class="model-info">
+              <strong id="modelName">Orbit AI</strong>
+              <span id="connectionStatus">Checking connection…</span>
+            </div>
+            <svg class="model-sparkle" viewBox="0 0 24 24" fill="none"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" fill="currentColor"/></svg>
+          </div>
+          <div class="sidebar-note">Thoughtful answers, one conversation at a time.</div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="openSidebar" aria-label="Open sidebar" title="Open sidebar">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <div class="mobile-brand"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="3.2" fill="currentColor"/><ellipse cx="16" cy="16" rx="12" ry="5.3" stroke="currentColor" stroke-width="1.7" transform="rotate(-35 16 16)"/><circle cx="25.2" cy="8.8" r="2" fill="currentColor"/></svg></span> orbit</div>
+          <div class="topbar-spacer"></div>
+          <button class="icon-button" id="clearChat" aria-label="Clear current chat" title="Clear current chat">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M10 11v6m4-6v6M6.5 7l.8 13h9.4l.8-13M9 7V4h6v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="avatar" aria-label="You">Y</div>
+        </header>
+
+        <section class="conversation" id="conversation" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <div class="welcome-orbit" aria-hidden="true">
+              <span class="orbit-ring ring-one"></span><span class="orbit-ring ring-two"></span>
+              <span class="orbit-core"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="3.2" fill="currentColor"/><ellipse cx="16" cy="16" rx="12" ry="5.3" stroke="currentColor" stroke-width="1.7" transform="rotate(-35 16 16)"/><circle cx="25.2" cy="8.8" r="2" fill="currentColor"/></svg></span>
+            </div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> A little space to think</div>
+            <h1>Good ideas start<br>with <span>a conversation.</span></h1>
+            <p class="welcome-copy">Ask a question, work through an idea, or just see where your curiosity takes you.</p>
+            <div class="suggestion-grid">
+              <button class="suggestion-card" data-prompt="Help me plan a week that balances focused work and real breaks.">
+                <span class="suggestion-icon mint"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 3v4m8-4v4M4 10h16m-11 4 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="suggestion-text"><strong>Make a plan</strong><span>Find a rhythm for the week</span></span>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion-card" data-prompt="Explain a surprisingly useful idea from science in a simple, memorable way.">
+                <span class="suggestion-icon lilac"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4 12.75c.6.4 1 1.05 1 1.75h6c0-.7.4-1.35 1-1.75A7 7 0 0 0 12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="suggestion-text"><strong>Learn something</strong><span>Discover a new perspective</span></span>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion-card" data-prompt="Give me three creative, low-cost ways to make my everyday routine feel fresher.">
+                <span class="suggestion-icon peach"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" fill="currentColor"/></svg></span>
+                <span class="suggestion-text"><strong>Get creative</strong><span>Freshen up the everyday</span></span>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion-card" data-prompt="I want to write a warm, thoughtful message to someone I haven't talked to in a while.">
+                <span class="suggestion-icon blue"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.7-.9L4 20l1.9-4.1A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12h.01M12.5 12h.01M16.5 12h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                <span class="suggestion-text"><strong>Find the words</strong><span>Say it just the right way</span></span>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+            </div>
+          </div>
+          <div class="messages" id="messages"></div>
+        </section>
+
+        <div class="composer-wrap">
+          <form class="composer" id="chatForm">
+            <textarea id="messageInput" rows="1" maxlength="8000" placeholder="Message Orbit…" aria-label="Message Orbit"></textarea>
+            <div class="composer-footer">
+              <div class="composer-hint"><span class="hint-sparkle">✳</span> Made for the curious <span class="hint-separator">·</span> <kbd>↵</kbd> to send</div>
+              <button class="send-button" id="sendButton" type="submit" aria-label="Send message" disabled>
+                <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 14-7-4.5 14-2.7-5.3L5 12Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m11.8 13.7 3.5-4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </form>
+          <p class="disclaimer">Orbit can make mistakes. Check important information.</p>
+        </div>
+      </main>
+      <div class="sidebar-scrim" id="sidebarScrim"></div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
